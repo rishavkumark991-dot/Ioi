@@ -77,6 +77,44 @@
     .hidden {
       display: none;
     }
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    .countdown-box {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 15px 20px;
+      min-width: 80px;
+      text-align: center;
+    }
+    .countdown-box .number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      display: block;
+    }
+    .countdown-box .label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+    }
+    .countdown-message {
+      font-size: 1.3rem;
+      text-align: center;
+      margin: 20px 0;
+      animation: fadeIn 1.2s ease;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .celebrate {
+      animation: pulse 1s ease-in-out infinite;
+    }
     footer {
       text-align: center;
       padding: 30px 10px;
@@ -126,6 +164,28 @@
       Aage poori kahani likhni hai tumhare naam.
     </p>
   </div>
+  <div class="card" id="countdown-card">
+    <h2>Countdown to Our Next Anniversary ⏳❤️</h2>
+    <div class="countdown-container" id="countdown">
+      <div class="countdown-box">
+        <span class="number" id="days">00</span>
+        <span class="label">Days</span>
+      </div>
+      <div class="countdown-box">
+        <span class="number" id="hours">00</span>
+        <span class="label">Hours</span>
+      </div>
+      <div class="countdown-box">
+        <span class="number" id="minutes">00</span>
+        <span class="label">Minutes</span>
+      </div>
+      <div class="countdown-box">
+        <span class="number" id="seconds">00</span>
+        <span class="label">Seconds</span>
+      </div>
+    </div>
+    <p class="countdown-message hidden" id="countdown-msg">🎉 Happy Anniversary My Love! Here's to another beautiful year together! 🎉❤️</p>
+  </div>
 </section><footer>
   Made with infinite love ❤️ | One Year Together
 </footer><script>
@@ -154,5 +214,45 @@
     const random = messages[Math.floor(Math.random() * messages.length)];
     document.getElementById('gameResult').innerText = random;
   }
+
+  // Countdown Timer
+  (function startCountdown() {
+    // Set the anniversary date — adjust the year to the next upcoming one
+    const now = new Date();
+    const anniversaryMonth = 3; // April (0-indexed)
+    const anniversaryDay = 15;
+    let targetYear = now.getFullYear();
+    const thisYearAnniversary = new Date(targetYear, anniversaryMonth, anniversaryDay);
+    if (now >= thisYearAnniversary) {
+      targetYear++;
+    }
+    const targetDate = new Date(targetYear, anniversaryMonth, anniversaryDay);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown').classList.add('hidden');
+        const msg = document.getElementById('countdown-msg');
+        msg.classList.remove('hidden');
+        document.getElementById('countdown-card').classList.add('celebrate');
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  })();
 </script></body>
 </html>
