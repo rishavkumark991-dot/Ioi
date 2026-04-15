@@ -1,94 +1,19 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>One Year of Us ❤️</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #ff758c, #ff7eb3);
-      color: #fff;
-      overflow-x: hidden;
-    }
-    header {
-      text-align: center;
-      padding: 60px 20px;
-    }
-    header h1 {
-      font-size: 2.5rem;
-      margin-bottom: 10px;
-    }
-    header p {
-      font-size: 1.2rem;
-    }
-    section {
-      padding: 40px 20px;
-      max-width: 900px;
-      margin: auto;
-    }
-    .card {
-      background: rgba(255,255,255,0.15);
-      border-radius: 20px;
-      padding: 25px;
-      margin-bottom: 30px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      animation: fadeIn 1.2s ease;
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .shayari {
-      font-size: 1.1rem;
-      line-height: 1.8;
-      text-align: center;
-    }
-    .heart {
-      position: fixed;
-      bottom: -20px;
-      font-size: 20px;
-      animation: floatUp 6s linear infinite;
-      color: #ffdde1;
-    }
-    @keyframes floatUp {
-      0% { transform: translateY(0); opacity: 1; }
-      100% { transform: translateY(-110vh); opacity: 0; }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    button {
-      display: block;
-      margin: 20px auto;
-      padding: 12px 25px;
-      border: none;
-      border-radius: 30px;
-      background: #fff;
-      color: #ff4f81;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    .game {
-      text-align: center;
-    }
-    .hidden {
-      display: none;
-    }
-    footer {
-      text-align: center;
-      padding: 30px 10px;
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-  </style>
+  <link rel="stylesheet" href="shared/styles.css" />
 </head>
-<body><header>
+<body>
+
+<header>
   <h1>❤️ One Year of Us ❤️</h1>
   <p>Happy Anniversary My Love</p>
-</header><section>
+</header>
+
+<section>
   <div class="card">
     <h2>For My Beautiful Girlfriend</h2>
     <p class="shayari">
@@ -97,7 +22,9 @@
       Ek saal nahi, poori zindagi chahiye mujhe,<br>
       Tumhare saath, tumhari muskaan ke saath.
     </p>
-  </div>  <div class="card">
+  </div>
+
+  <div class="card">
     <h2>Romantic Shayari ❤️</h2>
     <p class="shayari">
       Saree mein jab tum saamne aati ho,<br>
@@ -105,19 +32,25 @@
       Laal, neeli ya gulabi ho chahe,<br>
       Tum har rang mein meri jaan lagti ho.
     </p>
-  </div>  <div class="card">
+  </div>
+
+  <div class="card">
     <h2>Surprise Message 💌</h2>
     <button onclick="showMessage()">Tap to Open Surprise</button>
     <p id="surprise" class="shayari hidden">
       Tum mere liye sirf girlfriend nahi ho,<br>
       Tum meri aadat, meri dua, aur mera future ho ❤️
     </p>
-  </div>  <div class="card game">
+  </div>
+
+  <div class="card game">
     <h2>Mini Love Game 🎮</h2>
     <p>Guess how much I love you?</p>
     <button onclick="loveGame()">Click Me</button>
     <p id="gameResult" class="shayari"></p>
-  </div>  <div class="card">
+  </div>
+
+  <div class="card">
     <h2>More Saree Love 💖</h2>
     <p class="shayari">
       Tumhari saree ka pallu jab hawa mein lehrata hai,<br>
@@ -126,33 +59,32 @@
       Aage poori kahani likhni hai tumhare naam.
     </p>
   </div>
-</section><footer>
+</section>
+
+<footer>
   Made with infinite love ❤️ | One Year Together
-</footer><script>
-  function createHeart() {
-    const heart = document.createElement('div');
-    heart.className = 'heart';
-    heart.style.left = Math.random() * 100 + 'vw';
-    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
-    heart.innerText = '❤️';
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 8000);
-  }
-  setInterval(createHeart, 500);
+</footer>
+
+<script src="shared/hearts.js"></script>
+<script>
+  // Start floating hearts using shared component
+  startHearts({ interval: 500, minDuration: 4, maxDuration: 8 });
 
   function showMessage() {
     document.getElementById('surprise').classList.remove('hidden');
   }
 
   function loveGame() {
-    const messages = [
+    var messages = [
       'I love you more than yesterday ❤️',
       'I love you to the moon and back 🌙',
       'I love you infinity times ♾️',
       'I love you more than words can say 💕'
     ];
-    const random = messages[Math.floor(Math.random() * messages.length)];
+    var random = messages[Math.floor(Math.random() * messages.length)];
     document.getElementById('gameResult').innerText = random;
   }
-</script></body>
+</script>
+
+</body>
 </html>
